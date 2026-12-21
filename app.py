@@ -17,8 +17,8 @@ st.write("Ứng dụng quản lý và thống kê điểm học tập của sinh
 # 3. Tạo dữ liệu sinh viên
 data = {
     'Ho_ten': [
-        'An', 'Binh', 'Chi', 'Dung', 'Ha',
-        'Lan', 'Minh', 'Nam', 'Phuc', 'Trang'
+        'An', 'Bình', 'Chi', 'Dũng', 'Hà',
+        'Lan', 'Minh', 'Nam', 'Phúc', 'Trang'
     ],
     'Chuyen_can': [9, 8, 10, 7, 9, 8, 10, 7, 8, 9],
     'Giua_ky': [8, 7, 9, 8, 7, 6, 9, 8, 7, 9],
