@@ -94,23 +94,15 @@ st.metric("Điểm tổng kết", sv['Tong_ket'])
 st.success("Xếp loại: " + sv['Xep_loai'])
 
 # 9. Biểu đồ điểm tổng kết
-st.header("4. Biểu đồ điểm tổng kết")
-
-fig, ax = plt.subplots(figsize=(10, 5))
-
-ax.bar(
-    df['Họ và Tên'],
-    df['Tong_ket'],
-    color='skyblue'
-)
-
-ax.set_title("Điểm tổng kết của 10 sinh viên")
-ax.set_xlabel("Họ tên sinh viên")
-ax.set_ylabel("Điểm tổng kết")
-ax.set_ylim(0, 10)
-ax.grid(axis='y', linestyle='--', alpha=0.5)
-
-st.pyplot(fig)
+plt.figure(figsize=(7, 3))
+plt.barh(df["Họ và Tên"], df["Tong_ket"], color="skyblue")
+plt.gca().invert_yaxis()  # Đặt Thùy ở trên cùng
+plt.xlim(0, 10)
+plt.xlabel("Điểm tổng kết")
+plt.ylabel("Sinh viên")
+plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
+plt.grid(axis="x", linestyle="--", alpha=0.5)
+plt.tight_layout()
 
 # 10. Thông tin người tạo ứng dụng
 st.markdown("---")
