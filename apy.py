@@ -16,23 +16,16 @@ st.write("Ứng dụng quản lý và thống kê điểm học tập của sinh
 
 # 3. Tạo dữ liệu sinh viên
 data = {
-    'Ho_ten': [
-        'An', 'Binh', 'Chi', 'Dung', 'Ha',
-        'Lan', 'Minh', 'Nam', 'Phuc', 'Trang'
-    ],
-    'Chuyen_can': [9, 8, 10, 7, 9, 8, 10, 7, 8, 9],
-    'Giua_ky': [8, 7, 9, 8, 7, 6, 9, 8, 7, 9],
-    'Cuoi_ky': [9, 8, 8, 9, 8, 7, 9, 8, 8, 10]
+        "Họ và Tên": ["Lê Diễm Thùy", "Phạm bảo An", "Nguyễn Cẩm Chi", "Nguyễn Anh Dũng", "Hồ Nhật Hà", "Hoàng Lan Anh", "Phạm Nhật Minh", "Hoàng Bảo Nam", "Ngô Trọng Phúc", "Trần Quỳnh Trang"],
+    "Điểm chuyên cần": [8, 9, 5, 9, 8, 7, 9, 7, 8, 9.5],
+    "Điểm giữa kì":    [7.5, 8, 6.5, 9, 7, 6, 8.5, 7, 7.5, 9],
+    "Điểm cuối kì":    [7.8, 8, 6, 9.5, 7, 5.6, 8.6, 6, 5, 9.5],
 }
 
 df = pd.DataFrame(data)
 
 # 4. Tính điểm tổng kết
-df['Tong_ket'] = (
-    df['Chuyen_can'] * 0.2 +
-    df['Giua_ky'] * 0.3 +
-    df['Cuoi_ky'] * 0.5
-).round(2)
+df["Tong_ket"]=(0.2*df["Điểm chuyên cần"]+ 0.3*df["Điểm giữa kì"]+ 0.5*df["Điểm cuối kì"]).round(2)
 
 # 5. Xếp loại sinh viên
 def xep_loai(diem):
@@ -51,10 +44,10 @@ df['Xep_loai'] = df['Tong_ket'].apply(xep_loai)
 st.header("1. Bảng điểm sinh viên")
 
 bang_diem = df.rename(columns={
-    'Ho_ten': 'Họ tên',
-    'Chuyen_can': 'Chuyên cần',
-    'Giua_ky': 'Giữa kỳ',
-    'Cuoi_ky': 'Cuối kỳ',
+    'Họ và Tên': 'Họ tên',
+    'Điểm chuyên cần': 'Chuyên cần',
+    'Điểm giữa kì': 'Giữa kỳ',
+    'Điểm cuối kì': 'Cuối kỳ',
     'Tong_ket': 'Tổng kết',
     'Xep_loai': 'Xếp loại'
 })
