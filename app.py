@@ -16,16 +16,23 @@ st.write("Ứng dụng quản lý và thống kê điểm học tập của sinh
 
 # 3. Tạo dữ liệu sinh viên
 data = {
-        "Họ và Tên": ["Lê Diễm Thùy", "Phạm bảo An", "Nguyễn Cẩm Chi", "Nguyễn Anh Dũng", "Hồ Nhật Hà", "Hoàng Lan Anh", "Phạm Nhật Minh", "Hoàng Bảo Nam", "Ngô Trọng Phúc", "Trần Quỳnh Trang"],
-    "Điểm chuyên cần": [8, 9, 5, 9, 8, 7, 9, 7, 8, 9.5],
-    "Điểm giữa kì":    [7.5, 8, 6.5, 9, 7, 6, 8.5, 7, 7.5, 9],
-    "Điểm cuối kì":    [7.8, 8, 6, 9.5, 7, 5.6, 8.6, 6, 5, 9.5],
+    'Ho_ten': [
+        'An', 'Binh', 'Chi', 'Dung', 'Ha',
+        'Lan', 'Minh', 'Nam', 'Phuc', 'Trang'
+    ],
+    'Chuyen_can': [9, 8, 10, 7, 9, 8, 10, 7, 8, 9],
+    'Giua_ky': [8, 7, 9, 8, 7, 6, 9, 8, 7, 9],
+    'Cuoi_ky': [9, 8, 8, 9, 8, 7, 9, 8, 8, 10]
 }
 
 df = pd.DataFrame(data)
 
 # 4. Tính điểm tổng kết
-df["Tong_ket"]=(0.2*df["Điểm chuyên cần"]+ 0.3*df["Điểm giữa kì"]+ 0.5*df["Điểm cuối kì"]).round(2)
+df['Tong_ket'] = (
+    df['Chuyen_can'] * 0.2 +
+    df['Giua_ky'] * 0.3 +
+    df['Cuoi_ky'] * 0.5
+).round(2)
 
 # 5. Xếp loại sinh viên
 def xep_loai(diem):
@@ -44,10 +51,10 @@ df['Xep_loai'] = df['Tong_ket'].apply(xep_loai)
 st.header("1. Bảng điểm sinh viên")
 
 bang_diem = df.rename(columns={
-    'Họ và Tên': 'Họ tên',
-    'Điểm chuyên cần': 'Chuyên cần',
-    'Điểm giữa kì': 'Giữa kỳ',
-    'Điểm cuối kì': 'Cuối kỳ',
+    'Ho_ten': 'Họ tên',
+    'Chuyen_can': 'Chuyên cần',
+    'Giua_ky': 'Giữa kỳ',
+    'Cuoi_ky': 'Cuối kỳ',
     'Tong_ket': 'Tổng kết',
     'Xep_loai': 'Xếp loại'
 })
@@ -69,42 +76,55 @@ col2.metric("Điểm cao nhất", sv_max['Tong_ket'])
 col3.metric("Điểm thấp nhất", sv_min['Tong_ket'])
 col4.metric("Số sinh viên đạt", so_sv_dat)
 
-st.write("🏆 Sinh viên cao điểm nhất:", sv_max['Họ và Tên'])
-st.write("📌 Sinh viên thấp điểm nhất:", sv_min['Họ và Tên'])
+st.write("🏆 Sinh viên cao điểm nhất:", sv_max['Ho_ten'])
+st.write("📌 Sinh viên thấp điểm nhất:", sv_min['Ho_ten'])
 
 # 8. Chọn sinh viên
 st.header("3. Tra cứu thông tin sinh viên")
 
 ten_sv = st.selectbox(
     "Chọn sinh viên:",
-    df['Họ và Tên']
+    df['Ho_ten']
 )
 
-sv = df[df['Họ và Tên'] == ten_sv].iloc[0]
+sv = df[df['Ho_ten'] == ten_sv].iloc[0]
 
 st.subheader("Thông tin sinh viên: " + ten_sv)
 
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Chuyên cần", sv['Điểm chuyên cần'])
-col2.metric("Giữa kỳ", sv['Điểm giữa kì'])
-col3.metric("Cuối kỳ", sv['Điểm cuối kì'])
+col1.metric("Chuyên cần", sv['Chuyen_can'])
+col2.metric("Giữa kỳ", sv['Giua_ky'])
+col3.metric("Cuối kỳ", sv['Cuoi_ky'])
 
 st.metric("Điểm tổng kết", sv['Tong_ket'])
 st.success("Xếp loại: " + sv['Xep_loai'])
 
 # 9. Biểu đồ điểm tổng kết
-plt.figure(figsize=(7, 3))
-plt.barh(df["Họ và Tên"], df["Tong_ket"], color="skyblue")
-plt.gca().invert_yaxis()  # Đặt Thùy ở trên cùng
-plt.xlim(0, 10)
-plt.xlabel("Điểm tổng kết")
-plt.ylabel("Sinh viên")
-plt.title("Biểu đồ điểm tổng kết của 10 sinh viên")
-plt.grid(axis="x", linestyle="--", alpha=0.5)
-plt.tight_layout()
+st.header("4. Biểu đồ điểm tổng kết")
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+ax.bar(
+    df['Ho_ten'],
+    df['Tong_ket'],
+    color='skyblue'
+)
+
+ax.set_title("Điểm tổng kết của 10 sinh viên")
+ax.set_xlabel("Họ tên sinh viên") #Đặt An ở trên cùng
+ax.set_ylabel("Điểm tổng kết")
+ax.set_ylim(0, 10)
+ax.grid(axis='y', linestyle='--', alpha=0.5)
+
+st.pyplot(fig)
 
 # 10. Thông tin người tạo ứng dụng
 st.markdown("---")
 st.caption("Người thực hiện: [Lê Diễm Thùy]")
 st.caption("MSSV: [042308002563]")
+
+
+
+
+
