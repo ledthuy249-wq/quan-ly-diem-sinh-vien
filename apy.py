@@ -69,26 +69,26 @@ col2.metric("Điểm cao nhất", sv_max['Tong_ket'])
 col3.metric("Điểm thấp nhất", sv_min['Tong_ket'])
 col4.metric("Số sinh viên đạt", so_sv_dat)
 
-st.write("🏆 Sinh viên cao điểm nhất:", sv_max['Ho_ten'])
-st.write("📌 Sinh viên thấp điểm nhất:", sv_min['Ho_ten'])
+st.write("🏆 Sinh viên cao điểm nhất:", sv_max['Họ và Tên'])
+st.write("📌 Sinh viên thấp điểm nhất:", sv_min['Họ và Tên'])
 
 # 8. Chọn sinh viên
 st.header("3. Tra cứu thông tin sinh viên")
 
 ten_sv = st.selectbox(
     "Chọn sinh viên:",
-    df['Ho_ten']
+    df['Họ và Tên']
 )
 
-sv = df[df['Ho_ten'] == ten_sv].iloc[0]
+sv = df[df['Họ và Tên'] == ten_sv].iloc[0]
 
 st.subheader("Thông tin sinh viên: " + ten_sv)
 
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Chuyên cần", sv['Chuyen_can'])
-col2.metric("Giữa kỳ", sv['Giua_ky'])
-col3.metric("Cuối kỳ", sv['Cuoi_ky'])
+col1.metric("Chuyên cần", sv['Điểm chuyên cần'])
+col2.metric("Giữa kỳ", sv['Điểm giữa kì'])
+col3.metric("Cuối kỳ", sv['Điểm cuối kì'])
 
 st.metric("Điểm tổng kết", sv['Tong_ket'])
 st.success("Xếp loại: " + sv['Xep_loai'])
@@ -99,7 +99,7 @@ st.header("4. Biểu đồ điểm tổng kết")
 fig, ax = plt.subplots(figsize=(10, 5))
 
 ax.bar(
-    df['Ho_ten'],
+    df['Họ và Tên'],
     df['Tong_ket'],
     color='skyblue'
 )
